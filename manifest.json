@@ -1,0 +1,16 @@
+{
+  "name": "CARTER DUTY",
+  "short_name": "CARTER DUTY",
+  "start_url": "https://roicarter.github.io/carter-pro/carter-duty.html",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#ffcc00",
+  "description": "Le jeu de tir de Carter - Comme Call of Duty mais en version Carter !",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
