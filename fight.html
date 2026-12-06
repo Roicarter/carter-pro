@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CARTER STICKMAN</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:white}
+.bar{width:40%;height:30px;background:#444;display:inline-block;border:2px solid white}
+#vie1{background:lime;height:100%}
+#vie2{background:#ff69b4;height:100%}
+#arena{position:relative;height:260px;background:white;margin:10px;border-radius:10px;overflow:hidden}
+.stick{position:absolute;bottom:20px;transition:left 0.3s}
+#p1{left:60px}
+#p2{right:60px;left:auto}
+button{font-size:22px;padding:15px;margin:5px;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>🔥 CARTER STICKMAN 🔥</h1>
+<h2>CARTER VS ADRIANA</h2>
+<div><span>CARTER</span> <span id="timer">99</span> <span>ADRIANA</span></div>
+<div class="bar"><div id="vie1" style="width:100%"></div></div>
+<div class="bar"><div id="vie2" style="width:100%"></div></div>
+<div id="arena">
+<svg id="p1" class="stick" width="80" height="180"><circle cx="40" cy="25" r="20" fill="none" stroke="black" stroke-width="5"/><line x1="40" y1="45" x2="40" y2="110" stroke="black" stroke-width="5"/><line x1="40" y1="60" x2="10" y2="90" stroke="black" stroke-width="5"/><line x1="40" y1="60" x2="70" y2="90" stroke="black" stroke-width="5"/><line x1="40" y1="110" x2="15" y2="165" stroke="black" stroke-width="5"/><line x1="40" y1="110" x2="65" y2="165" stroke="black" stroke-width="5"/></svg>
+<svg id="p2" class="stick" width="80" height="180"><circle cx="40" cy="25" r="20" fill="none" stroke="#ff1493" stroke-width="5"/><line x1="40" y1="45" x2="40" y2="110" stroke="#ff1493" stroke-width="5"/><line x1="40" y1="60" x2="10" y2="90" stroke="#ff1493" stroke-width="5"/><line x1="40" y1="60" x2="70" y2="90" stroke="#ff1493" stroke-width="5"/><line x1="40" y1="110" x2="15" y2="165" stroke="#ff1493" stroke-width="5"/><line x1="40" y1="110" x2="65" y2="165" stroke="#ff1493" stroke-width="5"/></svg>
+</div>
+<h2 id="msg">GO !</h2>
+<button onclick="attaque()">👊 ATTAQUE</button>
+<button onclick="special()">💥 SPECIAL</button>
+<button onclick="soin()">💚 SOIN</button>
+<br><a href="index.html" style="color:white">⬅ Retour</a>
+<script>
+let v1=100,v2=100,t=99;
+let timer=setInterval(()=>{t--;document.getElementById('timer').textContent=t;if(t<=0){fin()}},1000);
+function maj(){document.getElementById('vie1').style.width=v1+'%';document.getElementById('vie2').style.width=v2+'%';}
+function riposte(){let d=Math.floor(Math.random()*15)+5;v1-=d;document.getElementById('msg').textContent='Adriana te frappe ! -'+d;if(v1<=0){v1=0;fin()}maj();}
+function attaque(){if(v1<=0||v2<=0)return;let d=Math.floor(Math.random()*12)+8;v2-=d;document.getElementById('msg').textContent='CARTER attaque ! -'+d;document.getElementById('p1').style.left='200px';setTimeout(()=>{document.getElementById('p1').style.left='60px';if(v2>0)riposte()},400);if(v2<=0){v2=0;fin()}maj();}
+function special(){if(v1<=0||v2<=0)return;v2-=25;document.getElementById('msg').textContent='💥 COUP STICKMAN ! -25';document.getElementById('p1').style.left='250px';setTimeout(()=>{document.getElementById('p1').style.left='60px'},400);if(v2<=0){v2=0;fin()}else setTimeout(riposte,500);maj();}
+function soin(){if(v1<=0||v2<=0)return;v1+=15;if(v1>100)v1=100;document.getElementById('msg').textContent='CARTER se soigne +15';setTimeout(riposte,500);maj();}
+function fin(){clearInterval(timer);if(v1<=0){document.getElementById('msg').textContent='💀 ADRIANA GAGNE...'}else if(v2<=0){document.getElementById('msg').textContent='🏆 CARTER GAGNE ! CHAMPION STICKMAN !'}else{document.getElementById('msg').textContent='⏰ TEMPS FINI !'}maj();}
+</script>
+</body>
+</html>

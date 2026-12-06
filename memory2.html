@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MEMORY - CARTER PRO</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:white}
+button{width:70px;height:70px;font-size:30px;margin:5px;background:white;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>MEMORY - CARTER PRO</h1>
+<p id="score">Coups: 0</p>
+<div id="jeu"></div>
+<script>
+let cartes=['A','A','B','B','C','C','D','D'];
+cartes.sort(()=>Math.random()-0.5);
+let jeu=document.getElementById('jeu');
+let premier=null;
+let coups=0;
+let trouves=0;
+cartes.forEach(function(c){
+let b=document.createElement('button');
+b.textContent='?';
+b.onclick=function(){
+if(b.textContent!=='?'||premier===b) return;
+b.textContent=c;
+if(!premier){premier=b;return;}
+coups++;
+document.getElementById('score').textContent='Coups: '+coups;
+if(premier.textContent===c){trouves++;premier=null;if(trouves===4){alert('BRAVO CARTER ! Tu as gagne en '+coups+' coups !');}}
+else{let p=premier;premier=null;setTimeout(function(){b.textContent='?';p.textContent='?';},600);}
+};
+jeu.appendChild(b);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>MEMORY - CARTER PRO</h1>
+<p id="s">Coups: 0</p>
+<div id="g" style="display:grid;grid-template-columns:repeat(4,70px);gap:10px"></div>
+<script>
+let e=['🍎','🍎','🍕','🍕','🚗','🚗','⚽','⚽'];
+e.sort(()=>Math.random()-0.5);
+let o=[],c=0,l=false;
+let g=document.getElementById('g');
+e.forEach((v,i)=>{
+let b=document.createElement('button');
+b.style.cssText='width:70px;height:70px;font-size:30px';
+b.textContent='❓';
+b.onclick=()=>{
+if(l||b.textContent!='❓')return;
+b.textContent=v;o.push(b);
+if(o.length==2){c++;document.getElementById('s').innerHTML='Coups: '+c;
+if(o[0].textContent!=o[1].textContent){l=true;setTimeout(()=>{o[0].textContent='❓';o[1].textContent='❓';o=[];l=false},700)}
+else{o=[];if(document.querySelectorAll('button').length==8 && [...document.querySelectorAll('button')].every(x=>x.textContent!='❓')){alert('BRAVO CHEF !')}}}
+};
+g.appendChild(b)});
+</script>
+</body>
+</html>
