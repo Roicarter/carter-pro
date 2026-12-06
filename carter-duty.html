@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARTER DUTY</title>
+<style>
+body{margin:0;background:#111;color:white;font-family:Arial;text-align:center;overflow:hidden}
+#hud{display:flex;justify-content:space-around;padding:10px;background:#222;font-weight:bold}
+canvas{background:linear-gradient(#87CEEB,#222);display:block;margin:auto;max-width:100%}
+button{padding:12px 20px;font-size:18px;border:none;border-radius:10px;background:#ffcc00;font-weight:bold;margin:5px}
+</style>
+</head>
+<body>
+<h1>🔫 CARTER DUTY</h1>
+<div id="hud">
+<div>❤️ VIE: <span id="vie">100</span></div>
+<div>🔫 BALLES: <span id="balles">12</span>/12</div>
+<div>🏆 SCORE: <span id="score">0</span></div>
+<div>👾 VAGUE: <span id="vague">1</span></div>
+</div>
+<canvas id="game" width="800" height="400"></canvas>
+<br>
+<button onclick="tirer()">🔫 TIRER</button>
+<button onclick="sauter()">⬆️ SAUTER</button>
+<button onclick="recharger()">🔄 RECHARGER</button>
+<br>
+<button onclick="gauche()">⬅️</button>
+<button onclick="droite()">➡️</button>
+<br><br>
+<a href="index.html"><button>🏠 RETOUR</button></a>
+<p>Clavier : ← → bouger, Espace tirer, R recharger, ↑ sauter</p>
+
+<script>
+const c=document.getElementById('game'),ctx=c.getContext('2d');
+let x=100,y=320,vie=100,balles=12,score=0,vague=1,vy=0,auSol=true,dir=1;
+let ennemis=[],ballesTirees=[];
+function spawn(){
+  for(let i=0;i<3+vague;i++){
+    ennemis.push({x:800+Math.random()*400,y:320,vie:2,vit:1+Math.random()+vague*0.2});
+  }
+}
+spawn();
+function tirer(){
+  if(balles<=0){alert("Plus de balles ! Recharge !");return;}
+  balles--;document.getElementById('balles').textContent=balles;
+  ballesTirees.push({x:x+30*dir,y:y+10,dx:10*dir});
+  new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=').play().catch(()=>{});
+}
+function sauter(){if(auSol){vy=-14;auSol=false;}}
+function recharger(){balles=12;document.getElementById('balles').textContent=balles;}
+function gauche(){x-=20;dir=-1;}
+function droite(){x+=20;dir=1;}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')gauche();
+  if(e.key==='ArrowRight')droite();
+  if(e.key==='ArrowUp')sauter();
+  if(e.key===' ')tirer();
+  if(e.key.toLowerCase()==='r')recharger();
+});
+function drawStickman(px,py,color,name){
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.fillStyle=color;
+  ctx.beginPath();ctx.arc(px,py-30,12,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.moveTo(px,py-18);ctx.lineTo(px,py+10);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(px,py-10);ctx.lineTo(px+15*dir,py);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(px,py+10);ctx.lineTo(px-10,py+25);ctx.moveTo(px,py+10);ctx.lineTo(px+10,py+25);ctx.stroke();
+  ctx.fillStyle='white';ctx.font='12px Arial';ctx.fillText(name,px-20,py-50);
+  // arme
+  ctx.fillStyle='black';ctx.fillRect(px+10*dir,py-5,20,5);
+}
+function loop(){
+  ctx.clearRect(0,0,800,400);
+  // sol
+  ctx.fillStyle='#333';ctx.fillRect(0,350,800,50);
+  vy+=0.7;y+=vy;if(y>=320){y=320;vy=0;auSol=true;}
+  x=Math.max(20,Math.min(780,x));
+  drawStickman(x,y,'#ffcc00','CARTER');
+  // balles
+  ballesTirees.forEach((b,i)=>{
+    b.x+=b.dx;ctx.fillStyle='yellow';ctx.fillRect(b.x,b.y,10,4);
+    ennemis.forEach((e,ei)=>{
+      if(Math.abs(b.x-e.x)<20 && Math.abs(b.y-e.y)<40){
+        e.vie--;ballesTirees.splice(i,1);
+        if(e.vie<=0){ennemis.splice(ei,1);score+=100;document.getElementById('score').textContent=score;}
+      }
+    });
+  });
+  // ennemis
+  ennemis.forEach(e=>{
+    e.x-=e.vit;
+    drawStickman(e.x,e.y,'red','ENNEMI');
+    if(Math.abs(e.x-x)<25){vie-=1;document.getElementById('vie').textContent=vie;}
+  });
+  if(ennemis.length===0){vague++;document.getElementById('vague').textContent=vague;spawn();}
+  if(vie<=0){alert('TU ES MORT ! Score: '+score);vie=100;score=0;vague=1;ennemis=[];spawn();document.getElementById('vie').textContent=vie;document.getElementById('score').textContent=score;document.getElementById('vague').textContent=vague;}
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
