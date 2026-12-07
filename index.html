@@ -1,21 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-<meta charset="utf-8">
-<title>CARTER PRO - MES JEUX</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI CARTER - Films</title>
 <style>
-body{font-family:Arial;text-align:center;background:#111;color:white;padding:20px}
-h1{color:#FFD700}
-a{display:block;background:white;color:black;text-decoration:none;font-size:22px;font-weight:bold;padding:20px;margin:15px;border-radius:15px}
+body{background:#000;color:#fff;font-family:Arial;margin:0}
+header{background:#000;padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid red}
+.logo{color:#e50914;font-size:28px;font-weight:bold}
+h2{padding:0 15px}
+.grid{display:flex;gap:15px;padding:15px;overflow-x:auto}
+.card{min-width:250px;background:#181818;border-radius:10px;padding:10px;text-align:center}
+.card img{width:100%;border-radius:10px;height:350px;object-fit:cover}
+.card h3{margin:10px 0 5px}
+.card p{color:#aaa;font-size:13px}
+button{background:#e50914;color:#fff;border:none;padding:10px 20px;border-radius:5px;font-weight:bold;font-size:16px}
+.player{padding:15px;display:none}
+.player iframe{width:100%;height:250px;border:none;border-radius:10px}
 </style>
 </head>
 <body>
-<h1>🎮 CARTER PRO 🎮</h1>
-<p>Bienvenue dans mes jeux !</p>
-<a href="memory.html">🧠 MEMORY V1 - Fruits</a>
-<a href="memory2.html">🏆 MEMORY V2 - Lettres</a>
-<a href="fight.html">🔥 CARTER STICKMAN - CARTER vs ADRIANA</a>
-<a href="fight2.html">🔥 CARTER STICKMAN - CARTER vs SHINO</a>
-<p>Par Carter - 2026</p>
-</body>
-</html>
+<header><div class="logo">ROI CARTER</div><div>🎬 Films</div></header>
+
+<h2>🔥 Pour toi</h2>
+<div class="grid">
+  <div class="card">
+    <img src="https://image.tmdb.org/t/p/w500/8kSerD8dJgP7Q3HNxQeJ8R2G1K.jpg">
+    <h3>Ghost Rider</h3><p>Action • 2007 • Johnny Blaze vend son âme</p>
+    <button onclick="play('R1hZNHPVVAQ')">▶ Regarder Bande-Annonce</button>
+  </div>
+  <div class="card">
+    <img src="https://image.tmdb.org/t/p/w500/6f8iVuk5g5hV6xJ4pQ5Z1yZ2.jpg">
+    <h3>Naruto Boruto</h3><p>Anime • Boruto, fils de Naruto, devient ninja</p>
+    <button onclick="play('PGiyDw3dOSs')">▶ Regarder Bande-Annonce</button>
+  </div>
+  <div class="card">
+    <img src="https://image.tmdb.org/t/p/w500/3RzT
