@@ -1,38 +1,47 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROI CARTER - Films</title>
+<title>ROI CARTER</title>
 <style>
-body{background:#000;color:#fff;font-family:Arial;margin:0}
-header{background:#000;padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid red}
-.logo{color:#e50914;font-size:28px;font-weight:bold}
-h2{padding:0 15px}
-.grid{display:flex;gap:15px;padding:15px;overflow-x:auto}
-.card{min-width:250px;background:#181818;border-radius:10px;padding:10px;text-align:center}
-.card img{width:100%;border-radius:10px;height:350px;object-fit:cover}
-.card h3{margin:10px 0 5px}
-.card p{color:#aaa;font-size:13px}
-button{background:#e50914;color:#fff;border:none;padding:10px 20px;border-radius:5px;font-weight:bold;font-size:16px}
-.player{padding:15px;display:none}
-.player iframe{width:100%;height:250px;border:none;border-radius:10px}
+body{ background:#000; color:white; font-family:Arial; text-align:center; margin:0; padding:10px; }
+h1{ color:gold; font-size:38px; }
+.box{ background:#111; border:2px solid gold; border-radius:15px; padding:15px; margin:15px auto; max-width:350px; }
+.poster{ font-size:90px; padding:20px; border-radius:10px; }
+.ghost{ background:linear-gradient(red,orange); }
+.naruto{ background:linear-gradient(orange,yellow); }
+.game{ background:linear-gradient(purple,blue); }
+button{ background:gold; color:black; border:none; padding:12px 20px; border-radius:10px; font-weight:bold; font-size:16px; margin:5px; }
+#score{ font-size:30px; color:gold; }
 </style>
 </head>
 <body>
-<header><div class="logo">ROI CARTER</div><div>🎬 Films</div></header>
-
-<h2>🔥 Pour toi</h2>
-<div class="grid">
-  <div class="card">
-    <img src="https://image.tmdb.org/t/p/w500/8kSerD8dJgP7Q3HNxQeJ8R2G1K.jpg">
-    <h3>Ghost Rider</h3><p>Action • 2007 • Johnny Blaze vend son âme</p>
-    <button onclick="play('R1hZNHPVVAQ')">▶ Regarder Bande-Annonce</button>
-  </div>
-  <div class="card">
-    <img src="https://image.tmdb.org/t/p/w500/6f8iVuk5g5hV6xJ4pQ5Z1yZ2.jpg">
-    <h3>Naruto Boruto</h3><p>Anime • Boruto, fils de Naruto, devient ninja</p>
-    <button onclick="play('PGiyDw3dOSs')">▶ Regarder Bande-Annonce</button>
-  </div>
-  <div class="card">
-    <img src="https://image.tmdb.org/t/p/w500/3RzT
+<h1>👑 ROI CARTER 👑</h1>
+<p>Films + Jeux - Libreville</p>
+<div class="box">
+<div class="poster ghost">🔥💀🔥</div>
+<h2>GHOST RIDER</h2>
+<p>Action - 2024</p>
+<button>▶ REGARDER</button>
+</div>
+<div class="box">
+<div class="poster naruto">🍥🥷🍥</div>
+<h2>NARUTO</h2>
+<p>Anime - 2024</p>
+<button>▶ REGARDER</button>
+</div>
+<div class="box">
+<div class="poster game">🎮👑🎮</div>
+<h2>ROI CARTER BLOCK</h2>
+<p>Clique pour gagner des points !</p>
+<p>Score : <span id="score">0</span></p>
+<button onclick="jouer()">CLIQUE ICI !</button>
+</div>
+<p>© 2026 ROI CARTER</p>
+<script>
+let s = 0;
+function jouer(){ s = s + 10; document.getElementById('score').innerText = s; }
+</script>
+</body>
+</html>
