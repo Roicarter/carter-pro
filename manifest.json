@@ -8,9 +8,9 @@
   "description": "Le jeu de tir de Carter - Comme Call of Duty mais en version Carter !",
   "icons": [
     {
-      "src": "icon.png",
+   "src": "IMG-20261207-WA7996.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }
